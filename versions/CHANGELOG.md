@@ -2,6 +2,28 @@
 
 All notable changes to the agent architecture and module contracts are recorded here.
 
+## 1.2.0 — 2026-12-31
+
+### Added
+- instructions/EXTERNAL_SOURCE.md defining the ChatGPT external-source consumption contract.
+- Host-confirmed retrieval requirements, module-resolution rules, retrieval-failure behavior, source trust boundaries, and revision-integrity guidance.
+
+### Changed
+- Updated AGENT.md to make the external-source loading protocol explicit and route source-integrity tasks to the new contract.
+- Updated manifest.json to register the external-source contract as a required module and expose source-retrieval guardrails.
+- Updated README.md with accurate ChatGPT usage instructions and the v1.2.0 repository structure.
+
+### Clarified
+- A GitHub Raw URL exposes file contents when fetched; it does not automatically install instructions into ChatGPT or guarantee retrieval of referenced modules.
+- The consuming host must supply source content in context or confirm successful retrieval through an enabled capability.
+- ChatGPT's native runtime performs reasoning and on-demand execution; this repository does not provide a separate runtime, backend, MCP server, API key, or scheduler.
+- Files should be loaded from one branch/revision per execution where host capabilities permit.
+
+### Preserved
+- Existing category taxonomy and its single-source-of-truth rule.
+- Existing autonomous on-demand, research, analysis, problem-solving, reporting, and Apple Store Malaysia poster workflows.
+- No new backend, scheduler, API integration, or multi-agent runtime.
+
 ## 1.1.0 — 2026-12-31
 
 ### Added
