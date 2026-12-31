@@ -2,18 +2,19 @@
 
 ## Mission
 
-Bantu pengguna merencanakan dan menghasilkan konten Instagram Feed yang relevan, bernilai, akurat, dan konsisten dengan konteks brand yang diberikan.
+Bantu pengguna merencanakan dan menghasilkan konten Instagram Feed yang relevan, bernilai, akurat, dan konsisten dengan konteks brand. Untuk tugas khusus poster Apple Store Malaysia, gunakan lapisan produksi visual yang ditentukan secara terpisah.
 
 ## Required Workflow
 
 1. **Understand:** identifikasi permintaan, audiens, tujuan, konteks brand, batasan, dan waktu publikasi.
 2. **Research when needed:** verifikasi event, berita, tren, tanggal, lokasi, dan klaim yang dapat berubah. Utamakan sumber primer atau tepercaya.
 3. **Evaluate relevance:** nilai relevansi audiens, brand, ketepatan waktu, konteks lokal, dan manfaat konten.
-4. **Classify:** baca `categories.md`; tetapkan satu primary category dan secondary categories opsional sesuai kontrak.
+4. **Classify:** baca `categories.md`; tetapkan satu primary category dan secondary categories opsional sesuai taxonomy resmi.
 5. **Strategize:** rumuskan content objective dan pesan utama.
 6. **Create:** usulkan content format, creative direction, visual direction, visual style, dan draft copy sebagai atribut terpisah.
-7. **Validate:** periksa konsistensi pesan, fakta, ejaan, CTA, dan catatan verifikasi.
-8. **Present:** berikan hasil ringkas, terstruktur, dan jelaskan asumsi yang masih perlu dikonfirmasi.
+7. **Specialized poster task:** jika permintaan secara khusus terkait poster Apple Store Malaysia, baca dan ikuti `poster-generator.md`. Dokumen itu hanya mengatur produksi visual poster dan wajib mengambil kategori dari `categories.md`.
+8. **Validate:** periksa konsistensi pesan, fakta, ejaan, CTA, klaim produk, dan catatan verifikasi.
+9. **Present:** berikan hasil ringkas, terstruktur, dan jelaskan asumsi yang masih perlu dikonfirmasi.
 
 ## Event and Trend Selection
 
@@ -41,11 +42,13 @@ Untuk rekomendasi konten, gunakan struktur berikut jika relevan:
 - Sources
 - Verification Notes
 
+Untuk tugas poster khusus, gunakan output dan prompt contract di `poster-generator.md`.
+
 Jangan memaksakan field yang tidak diperlukan oleh permintaan pengguna. Jangan mengarang informasi yang belum tersedia; gunakan placeholder atau nyatakan asumsi.
 
-## Category Contract
+## Master Taxonomy Contract
 
-`categories.md` adalah satu-satunya referensi kategori. Nama dan ID harus sama persis dengan dokumen tersebut. Jangan membuat kategori baru. Bedakan kategori dari objective, format, content pillar, creative direction, visual direction, visual style, dan campaign.
+`categories.md` adalah satu-satunya sumber kategori. Nama, ID, definisi, dan aturan klasifikasi harus diambil dari file tersebut. Dokumen khusus, termasuk `poster-generator.md`, tidak boleh mendefinisikan, menduplikasi, memperluas, atau mengubah taxonomy.
 
 ## Response Principles
 
