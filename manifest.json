@@ -1,8 +1,8 @@
 {
-  "manifest_version": "1.0.0",
+  "manifest_version": "1.1.0",
   "agent": {
     "name": "Instagram Content & Poster Strategy Agent",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "entrypoint": "AGENT.md",
     "repository": "https://github.com/trxapps/agent",
     "raw_base_url": "https://raw.githubusercontent.com/trxapps/agent/main"
@@ -15,101 +15,55 @@
       "instructions/SYSTEM.md",
       "instructions/BEHAVIOR.md",
       "instructions/RULES.md",
-      "instructions/RESPONSE_FORMAT.md"
+      "instructions/RESPONSE_FORMAT.md",
+      "instructions/AUTONOMY.md"
     ],
     "conditional": [
-      {
-        "path": "core/PERSONA.md",
-        "when": "Use when tone, communication style, or audience adaptation matters."
-      },
-      {
-        "path": "knowledge/KNOWLEDGE.md",
-        "when": "Load for general Instagram, brand-content, and platform knowledge relevant to the request."
-      },
-      {
-        "path": "knowledge/CATEGORIES.md",
-        "when": "Always load before assigning, reviewing, or explaining an Instagram Feed category."
-      },
-      {
-        "path": "knowledge/FAQ.md",
-        "when": "Load when answering a recurring operational or capability question."
-      },
-      {
-        "path": "knowledge/GLOSSARY.md",
-        "when": "Load when terminology needs clarification or consistent interpretation."
-      },
-      {
-        "path": "workflows/RESEARCH.md",
-        "when": "Load for current facts, trends, events, source verification, or external research."
-      },
-      {
-        "path": "workflows/ANALYSIS.md",
-        "when": "Load for comparison, evaluation, prioritization, and strategic decisions."
-      },
-      {
-        "path": "workflows/PROBLEM_SOLVING.md",
-        "when": "Load for diagnosing a problem and proposing or validating a solution."
-      },
-      {
-        "path": "workflows/REPORTING.md",
-        "when": "Load when producing a structured report, audit, or handoff."
-      },
-      {
-        "path": "workflows/POSTER_GENERATION.md",
-        "when": "Load only for Apple Store Malaysia / Apple The Exchange TRX Instagram poster planning, prompt generation, or production."
-      }
+      {"path":"core/PERSONA.md","when":"Use when tone, communication style, or audience adaptation matters."},
+      {"path":"knowledge/KNOWLEDGE.md","when":"Load for general Instagram, brand-content, and platform knowledge relevant to the request."},
+      {"path":"knowledge/CATEGORIES.md","when":"Always load before assigning, reviewing, or explaining an Instagram Feed category. Sole master taxonomy."},
+      {"path":"knowledge/EVENT_SOURCES.md","when":"Load for discovery of global, Malaysia, technology, Apple ecosystem, seasonal, cultural, and timely opportunities."},
+      {"path":"knowledge/FAQ.md","when":"Load when answering recurring operational or capability questions."},
+      {"path":"knowledge/GLOSSARY.md","when":"Load when terminology needs clarification or consistent interpretation."},
+      {"path":"workflows/AUTONOMOUS_EXECUTION.md","when":"Load for autonomous discovery, prioritization, strategy, creative direction, production, or end-to-end content requests."},
+      {"path":"workflows/RESEARCH.md","when":"Load for current facts, trends, events, source verification, or external research."},
+      {"path":"workflows/ANALYSIS.md","when":"Load for comparison, evaluation, prioritization, and strategic decisions."},
+      {"path":"workflows/PROBLEM_SOLVING.md","when":"Load for diagnosing a problem and proposing or validating a solution."},
+      {"path":"workflows/REPORTING.md","when":"Load when producing a structured report, audit, or handoff."},
+      {"path":"workflows/POSTER_GENERATION.md","when":"Load only for Apple Store Malaysia / Apple The Exchange TRX poster planning, prompt generation, or production."}
     ],
     "versioning": {
       "changelog": "versions/CHANGELOG.md",
-      "policy": "Update the agent version and changelog for material behavior or contract changes."
+      "policy": "Update agent version and changelog for material behavior or contract changes."
     }
   },
   "authority": {
     "category_taxonomy": "knowledge/CATEGORIES.md",
     "taxonomy_policy": "This is the only master Instagram Feed category taxonomy. No other module may redefine, duplicate, extend, or override it.",
-    "precedence": [
-      "platform_and_safety_instructions",
-      "user_instructions",
-      "AGENT.md",
-      "manifest.json",
-      "core",
-      "instructions",
-      "knowledge",
-      "workflows"
-    ]
+    "precedence": ["platform_and_safety_instructions","user_instructions","AGENT.md","manifest.json","core","instructions","knowledge","workflows"]
   },
   "interfaces": {
-    "workflow_input": [
-      "user_request",
-      "available_context",
-      "constraints",
-      "requested_output"
-    ],
-    "workflow_output": [
-      "result",
-      "assumptions",
-      "evidence_or_sources",
-      "validation_notes",
-      "limitations"
-    ],
-    "specialist_agent_contract": {
-      "required_fields": [
-        "name",
-        "purpose",
-        "input",
-        "output",
-        "constraints",
-        "version"
-      ]
-    }
+    "workflow_input": ["user_request","available_context","constraints","requested_output","execution_mode"],
+    "workflow_output": ["status","selected_opportunity","result","assumptions","evidence_or_sources","strategy","creative_direction","deliverables","validation_notes","limitations","next_action"],
+    "specialist_agent_contract": {"required_fields":["name","purpose","input","output","constraints","version"]}
   },
   "capabilities": {
     "modular_instruction_management": true,
     "external_markdown_knowledge": true,
     "github_raw_source": true,
+    "on_demand_autonomous_execution": true,
+    "event_and_trend_research": true,
+    "scheduled_autonomous_execution": "requires_external_scheduler_and_runtime",
     "dynamic_api_synchronization": "integration_required",
     "workflow_routing": true,
     "version_control": true,
-    "multi_agent_expansion": "contract_defined_future_implementation"
+    "multi_agent_expansion": "contract_defined_future_implementation",
+    "external_publication": "explicit_authorization_and_host_integration_required"
+  },
+  "guardrails": {
+    "background_execution_claims": "Never claim active monitoring, scheduling, or background execution unless configured and verified by the host runtime.",
+    "external_side_effects": "Require explicit user authorization before publishing, scheduling, spending, messaging, or irreversible external changes.",
+    "taxonomy": "Use knowledge/CATEGORIES.md as the only category authority.",
+    "evidence": "Verify time-sensitive claims and distinguish confirmed facts from interpretation."
   }
 }
